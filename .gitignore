@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+
+# Local Cloudflare state and development secrets
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

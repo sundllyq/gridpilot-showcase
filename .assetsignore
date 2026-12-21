@@ -1,0 +1,5 @@
+# The repository root doubles as the static site. Only publish the two pages and their assets.
+/*
+!/index.html
+!/gridpilot-guide.html
+!/assets/
