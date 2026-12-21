@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>GridPilot · 微网储能运营 AI 助手</title>
-  <meta name="description" content="用一句话核对储能排程、分析充放电偏差、计算收益、检查需量。跟着示例微网体验一次完整复盘。">
+  <title>GridPilot · 你的微网运营专家</title>
+  <meta name="description" content="和 GridPilot 聊聊你的微网。按站提问，对比用电负荷，复盘储能排程，核算收益，检查需量。查看桌面端界面和使用说明。">
   <link rel="icon" href="assets/gridpilot.svg">
-  <link rel="preload" as="image" href="assets/sunset.webp">
+  <link rel="preload" as="image" href="assets/campus.webp">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/home.css">
   <script defer src="assets/site.js"></script>
@@ -16,93 +16,130 @@
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
   </svg>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="GridPilot 首页"><img src="assets/gridpilot.svg" alt="" width="42" height="42">GridPilot</a>
+    <button class="menu" hidden aria-label="导航菜单" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+    <nav id="navigation" aria-label="主导航">
+      <a href="#demo">产品界面</a>
+      <a href="#scenes">运营场景</a>
+    </nav>
+    <a class="quick pill" href="gridpilot-guide.html">使用说明<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  </header>
   <main>
-    <section class="hero" aria-labelledby="headline" data-scene="sunset">
-      <div class="landscape" aria-hidden="true">
-        <img src="assets/sunset.webp" alt="" fetchpriority="high">
-        <img class="day" src="assets/day.webp" alt="" fetchpriority="low">
-        <img class="night" src="assets/night.webp" alt="" fetchpriority="low">
-        <svg class="energy" viewBox="0 0 1585 992" preserveAspectRatio="none">
-          <path pathLength="100" d="M581 684Q520 691 565 701C679 728 1371 852 1606 882"/>
-          <path pathLength="100" d="M606 682Q496 687 565 705C728 740 1407 868 1606 898"/>
-        </svg>
-      </div>
-      <header class="site-header">
-        <a class="brand" href="index.html" aria-label="GridPilot 首页"><img src="assets/gridpilot.svg" alt="" width="42" height="42">GridPilot</a>
-        <button class="menu" hidden aria-label="导航菜单" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
-        <nav id="navigation" aria-label="主导航">
-          <a href="#overview" aria-current="location">产品概览</a>
-          <a href="#demo">场景演示</a>
-          <a href="gridpilot-guide.html">使用说明</a>
-        </nav>
-        <a class="quick pill" href="gridpilot-guide.html#installation">快速上手<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-      </header>
-      <div class="pitch">
-        <h1 id="headline"><span>储能运营，</span><span>一句话问清<em class="stop">。</em></span></h1>
-        <p>GridPilot 是微网储能运营的 AI 助手。<br>查排程、算收益、找异常，像聊天一样简单。</p>
-        <div class="actions">
-          <a class="pill primary" href="#demo"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><path d="m13 11 8 5-8 5z"/></svg>体验一次复盘</a>
-          <a class="text-link" href="gridpilot-guide.html">使用说明<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-      <div class="timebar" role="group" aria-label="示例微网一天的实际运行状态">
-        <button id="playback" aria-label="播放时间轴" hidden>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="m8 6 10 6-10 6Z"/></svg>
-        </button>
-        <time id="clock" datetime="17:30">17:30</time>
-        <span id="state">放电中</span>
-        <div class="ruler">
-          <div class="ticks"></div>
-          <div class="labels" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
-          <input aria-label="拖动查看一天的充电、放电与待机时段" id="scrub" type="range" min="0" max="1440" value="1050" step="1" disabled>
-        </div>
-        <span class="station">
-          <svg viewBox="0 0 32 32" class="icon" aria-hidden="true">
-            <g class="sun"><circle cx="16" cy="16" r="7"/><path d="M16 1v4m0 22v4M1 16h4m22 0h4M5.4 5.4l2.8 2.8m15.6 15.6 2.8 2.8M5.4 26.6l2.8-2.8M23.8 8.2l2.8-2.8"/></g>
-            <path class="moon" d="M28 19A13 13 0 0 1 13 3a13 13 0 1 0 15 16Z"/>
-          </svg>示例微网
-        </span>
-      </div>
+    <section class="intro" aria-labelledby="headline">
+      <h1 id="headline">你的微网运营专家</h1>
+      <p>查负荷、核对排程、算清收益。<wbr>和 GridPilot 聊聊你的微网。</p>
+      <a class="pill" href="#demo">看看怎么用<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
 
-    <section id="demo" class="demo" aria-labelledby="case-title">
-      <div class="case-intro">
-        <h2 id="case-title">昨天的排程，<br>执行得怎么样<em>？</em></h2>
-        <p>选一个问题，看看 GridPilot 如何用数据回答。</p>
-        <div class="questions" role="group" aria-label="选择一个运营场景">
-          <button aria-pressed="true" data-case="review"><span>01</span>核对排程<svg class="icon" aria-hidden="true"><use href="#out"/></svg></button>
-          <button aria-pressed="false" data-case="cause"><span>02</span>分析偏差<svg class="icon" aria-hidden="true"><use href="#out"/></svg></button>
-          <button aria-pressed="false" data-case="profit"><span>03</span>计算收益<svg class="icon" aria-hidden="true"><use href="#out"/></svg></button>
-          <button aria-pressed="false" data-case="demand"><span>04</span>检查需量<svg class="icon" aria-hidden="true"><use href="#out"/></svg></button>
-        </div>
+    <section class="gallery" id="demo" aria-label="GridPilot 桌面端产品界面">
+      <div class="screens" aria-live="polite">
+        <figure id="station">
+          <a class="screen" href="assets/station.webp" aria-label="放大查看按站提问截图">
+            <img src="assets/station.webp" width="2560" height="2220" alt="按站提问。左侧是关注的微网和历史对话，输入框上方显示当前微网为云岭科技园。" fetchpriority="low">
+          </a>
+          <figcaption>
+            <p>从左侧选好微网，核对输入框上方的站名，就可以直接问“昨天用电怎么样？”</p>
+            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="gridpilot-guide.html#conversations">如何选择微网</a></small>
+          </figcaption>
+        </figure>
+        <figure id="load">
+          <a class="screen" href="assets/load.webp" aria-label="放大查看负荷对比截图">
+            <img src="assets/load.webp" width="2560" height="2220" alt="负荷对比。园区实际负荷与预测负荷曲线，上方是分时电价色带。" fetchpriority="high">
+          </a>
+          <figcaption>
+            <p>16:45 到 17:00，园区实际负荷比预测低了 138 kW，全天偏差最大。</p>
+            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/load.csv" download="云岭科技园-负荷对比示例.csv">下载示例 CSV</a></small>
+          </figcaption>
+        </figure>
+        <figure id="demand">
+          <a class="screen" href="assets/demand.webp" aria-label="放大查看需量分析截图">
+            <img src="assets/demand.webp" width="2560" height="2220" alt="需量分析。蓝线是每 15 分钟的平均下网功率，红线是需量线，下方列出最接近需量线的三个时段。" fetchpriority="low">
+          </a>
+          <figcaption>
+            <p>10:15 到 10:30，平均下网功率达到全天最高的 827.1 kW，仍比需量线低 22.9 kW。</p>
+            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/demand.csv" download="云岭科技园-需量分析示例.csv">下载示例 CSV</a></small>
+          </figcaption>
+        </figure>
+        <figure id="review">
+          <a class="screen" href="assets/review.webp" aria-label="放大查看排程复盘截图">
+            <img src="assets/review.webp" width="2560" height="2220" alt="排程复盘。结论卡标出一段需要关注的充电计划，下方对照排程功率、实际功率和电池电量。" fetchpriority="low">
+          </a>
+          <figcaption>
+            <p>计划充到 06:00，实际在 05:30 停下。在桌面端点开橙色时段，就能追问原因。</p>
+            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/review.csv" download="云岭科技园-排程复盘示例.csv">下载示例 CSV</a></small>
+          </figcaption>
+        </figure>
+        <figure id="profit">
+          <a class="screen" href="assets/profit.webp" aria-label="放大查看收益核算截图">
+            <img src="assets/profit.webp" width="2560" height="2220" alt="收益核算。上方列出电量、充电成本、放电收入和净收益，下方是运行曲线。" fetchpriority="low">
+          </a>
+          <figcaption>
+            <p>放电收入 1,069.20 元，扣除 352 元的充电成本，当天净收益为 717.20 元。</p>
+            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/profit.csv" download="云岭科技园-收益核算示例.csv">下载示例 CSV</a></small>
+          </figcaption>
+        </figure>
       </div>
-      <article class="window" aria-label="GridPilot 桌面端对话演示">
-        <header><i aria-hidden="true"></i><strong>云岭微网</strong><span>模拟数据</span></header>
-        <div class="conversation">
-          <div id="question">昨天按计划充电了吗？</div>
-          <div class="brand"><img src="assets/gridpilot.svg" alt="" width="34" height="34">GridPilot</div>
-          <details id="steps">
-            <summary><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>已完成 3 个步骤</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
-            <ol><li>查询排程计划 · 当日最终版</li><li>读取储能运行数据</li><li>计算计划与实际对比</li></ol>
-          </details>
-          <div id="answer" aria-live="polite" aria-atomic="true">
-            <p>凌晨充电提前了 30 分钟结束，其他时段按计划执行。</p>
-          </div>
-          <div class="conversation-actions" hidden>
-            <button id="next-case"><span></span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></button>
-            <button id="download" aria-label="下载示例 CSV" title="下载示例 CSV"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>下载 CSV</button>
-          </div>
-          <noscript>计划在 00:00 至 06:00 充电，实际在 05:30 停止。请开启 JavaScript 切换案例或下载示例数据。</noscript>
+      <div class="controls" hidden>
+        <button class="previous" aria-label="上一张截图"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div class="choices" role="group" aria-label="切换产品界面">
+          <button aria-controls="station">选站<span>提问</span></button>
+          <button aria-controls="load" aria-pressed="true">负荷<span>对比</span></button>
+          <button aria-controls="demand">需量<span>分析</span></button>
+          <button aria-controls="review">排程<span>复盘</span></button>
+          <button aria-controls="profit">收益<span>核算</span></button>
         </div>
-      </article>
+        <button class="next" aria-label="下一张截图"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
     </section>
-    <section class="invitation">
-      <h2>下一次，问问你的微网<em class="stop">。</em></h2>
-      <p>选好常看的站，接着上次的对话追问。把图表明细或回答长图带到早会上。</p>
-      <a class="primary pill" href="gridpilot-guide.html#conversations">从选站开始<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <dialog aria-label="查看桌面端大图">
+      <div class="viewer-bar">
+        <strong></strong>
+        <a href="assets/load.webp" target="_blank" rel="noopener">打开原图<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <button aria-label="关闭大图" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+      <div class="enlarged" tabindex="0" aria-label="滚动查看截图细节"></div>
+    </dialog>
+
+    <section id="scenes" aria-labelledby="scene-heading">
+      <h2 id="scene-heading">一天的微网运营，<wbr><span>从一个问题开始。</span></h2>
+      <div class="features">
+        <a href="gridpilot-guide.html#conversations">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m4-11h4m-4 4h2"/></svg>
+          <h3>每座微网都有自己的对话<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+          <p>选好站点，直接问“昨天用电怎么样？”下次展开这个站点，就能找到之前的分析。</p>
+        </a>
+        <a href="gridpilot-guide.html#compare-load">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17 8 7l6 7 8-11"/><path stroke-dasharray="2.3 3.3" d="m2 21 7-7 5 4 8-8"/></svg>
+          <h3>对比预测和实际用电<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+          <p>把两条负荷曲线放在一起，找出差距最大的时段，再对照当时的电价和储能动作。</p>
+        </a>
+        <a href="gridpilot-guide.html#diagnosis-patterns">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="6" width="16.5" height="12" rx="2.5"/><path d="M22 11v2M12 9l-3 3h3l-3 3"/></svg>
+          <h3>核对储能排程<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+          <p>计划充到六点，为什么五点半就停了？点开标为「需关注」的时段，接着查当时的电量和功率。</p>
+        </a>
+        <a href="gridpilot-guide.html#demand">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17a9.5 9.5 0 1 1 18 0M12 14l4-5M3 20h18"/><circle cx="12" cy="14" r="1.5"/></svg>
+          <h3>检查需量是否超限<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+          <p>对采用需量控制的站点，按 15 分钟算出平均下网功率，看看哪一段最接近需量线。</p>
+        </a>
+        <a href="gridpilot-guide.html#revenue">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 4 16 4 16 0V6M4 12v6c0 4 16 4 16 0v-6"/></svg>
+          <h3>拆开看每笔收益<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+          <p>按分时电价核算充电成本和放电收入。想知道换个策略会怎样，可以对比回测收益和实际收益。</p>
+        </a>
+        <a href="gridpilot-guide.html#export">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          <h3>把分析结果交给下一班<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+          <p>导出曲线明细，用表格继续核算。也可以把整段回答保存成长图，把偏差时段和原因一起交接。</p>
+        </a>
+      </div>
+    </section>
+    <section class="invitation" aria-label="开始使用 GridPilot">
+      <h2>从你熟悉的微网开始</h2>
+      <a class="pill" href="gridpilot-guide.html#installation">安装与上手<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
   </main>
   <footer class="site-footer">

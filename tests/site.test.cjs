@@ -16,7 +16,10 @@ function page(t, file = 'index.html', hash = '') {
   });
   const {window} = dom;
   t.after(() => window.close());
-  window.matchMedia = () => ({matches:true, addEventListener() {}});
+  // jsdom has no native modal top layer. Only supply the missing open/close lifecycle.
+  const dialog = window.HTMLDialogElement.prototype;
+  dialog.showModal ??= function () { this.open = true; };
+  dialog.close ??= function () { this.open = false; };
   for (const script of window.document.scripts) window.eval(read(script.getAttribute('src')));
   const get = selector => window.document.querySelector(selector);
   function type(selector, value) {
@@ -53,59 +56,87 @@ test('static pages and their local links, anchors, assets and icons resolve offl
   }
 });
 
-test('timebar respects reduced motion and switches exactly at the charging boundaries', t => {
-  const {get, type} = page(t);
-  assert.equal(get('#playback').getAttribute('aria-label'), '播放时间轴');
-  get('#playback').click();
-  assert.equal(get('#playback').getAttribute('aria-label'), '暂停时间轴');
-  for (const [minute, action, scene] of [
-    [0, '充电中', 'night'], [329, '充电中', 'sunset'], [330, '待机', 'sunset'],
-    [720, '待机', 'day'], [959, '待机', 'sunset'], [960, '放电中', 'sunset'],
-    [1259, '放电中', 'night'], [1260, '待机', 'night'], [1440, '待机', 'night'],
-  ]) {
-    type('#scrub', minute);
-    assert.equal(get('#state').textContent, action);
-    assert.equal(get('.hero').dataset.scene, scene);
-    assert.equal(get('#playback').getAttribute('aria-label'), '播放时间轴');
+test('desktop gallery has a single selected screenshot and supports direct guide links', t => {
+  for (const [hash, id] of [['#demo','load'], ['#station','station'], ['#demand','demand'], ['#review','review'], ['#profit','profit']]) {
+    const {get, window} = page(t, 'index.html', hash);
+    assert.equal(get('h1').textContent, '你的微网运营专家');
+    assert.equal(window.document.querySelectorAll('figure:not([hidden])').length, 1);
+    assert.equal(get('figure:not([hidden])').id, id);
+    assert.equal(get('.choices [aria-pressed=true]').getAttribute('aria-controls'), id);
+    assert.match(get('figure:not([hidden]) small').textContent, /示例问答与数据/);
+    assert.equal(get('figure:not([hidden]) img').getAttribute('src'), 'assets/' + id + '.webp');
   }
-  assert.equal(get('#clock').textContent, '24:00');
 });
 
-test('the flagged half hour opens the evidence and links to matching revenue and demand CSV', async t => {
+test('previous, next, keys and a horizontal swipe switch only the selected slide', t => {
   const {get, window} = page(t);
-  let download;
-  let filename;
-  window.URL.createObjectURL = blob => { download = blob; return 'blob:example'; };
-  window.URL.revokeObjectURL = () => {};
-  window.HTMLAnchorElement.prototype.click = function () { filename = this.download; };
-  async function csv() {
-    get('#download').click();
-    assert.match(filename, /^云岭微网-模拟数据-.*\.csv$/);
-    const rows = await download.text();
-    return rows.split('\r\n');
+  const active = () => get('figure:not([hidden])').id;
+  get('.previous').click();
+  assert.equal(active(), 'station');
+  get('.previous').click();
+  assert.equal(active(), 'profit');
+  get('.next').click();
+  get('.next').click();
+  assert.equal(active(), 'load');
+  const choice = get('[aria-controls=demand]');
+  choice.click();
+  assert.equal(active(), 'demand');
+  choice.dispatchEvent(new window.KeyboardEvent('keydown', {key:'ArrowRight',bubbles:true}));
+  assert.equal(active(), 'review');
+  assert.equal(window.document.activeElement, get('[aria-controls=review]'));
+  function touch(type, x, y) {
+    const event = new window.PointerEvent(type, {pointerId:1,pointerType:'touch',isPrimary:true,clientX:x,clientY:y,bubbles:true});
+    get('figure:not([hidden]) img').dispatchEvent(event);
   }
-  get('#steps summary').click();
-  assert.equal(get('#steps').open, true);
-  assert.match((await csv())[2], /05:30–06:00,充电,待机,0/);
-  get('.deviation').click();
-  assert.equal(get('#steps').open, false);
-  assert.match(get('#answer').textContent, /82%.*90%/);
-  assert.equal((await csv())[1], '05:30,200,0,82%,90%');
-  get('#next-case').click();
-  assert.match(get('#answer').textContent, /717.20/);
-  const [,income, cost, profit] = (await csv()).map(row => row.split(','));
-  for (const row of [income,cost]) assert.equal((Number(row[1]) * Number(row[2])).toFixed(2), row[3]);
-  assert.equal((Number(income[3]) - Number(cost[3])).toFixed(2), profit[3]);
-  get('#next-case').click();
-  const readings = (await csv()).slice(1).map(row => row.split(','));
-  assert.equal(readings.length, 96);
-  assert.equal(Math.max(...readings.map(row => Number(row[1]))), 970);
-  assert.deepEqual(readings[41], ['10:15', '970', '1000']);
-  assert.match(get('#answer').textContent, /10:15–10:30/);
-  get('#next-case').click();
-  assert.equal(get('[aria-pressed="true"]').dataset.case, 'review');
-  get('[data-case=demand]').click();
-  assert.match(get('#question').textContent, /需量/);
+  touch('pointerdown', 260, 20);
+  touch('pointerup', 190, 220);
+  assert.equal(active(), 'review');
+  touch('pointerdown', 260, 20);
+  touch('pointerup', 120, 30);
+  assert.equal(active(), 'profit');
+  assert.equal(get('dialog').open, false);
+});
+
+test('full-size viewer follows the displayed screenshot and leaves downloads alone', t => {
+  const {get} = page(t, 'index.html', '#review');
+  for (const [id, control] of [['review','.screen img'], ['profit','.zoom']]) {
+    get('[aria-controls=' + id + ']').click();
+    get('#' + id + ' ' + control).click();
+    assert.equal(get('dialog').open, true);
+    assert.equal(get('dialog img').src, get('#' + id + ' img').src);
+    assert.equal(get('dialog a').href, get('dialog img').src);
+    assert.match(get('dialog strong').textContent, /示例数据/);
+    get('dialog button').click();
+    assert.equal(get('dialog').open, false);
+    assert.equal(get('#' + id + ' [download]').getAttribute('href'), 'assets/' + id + '.csv');
+  }
+});
+
+test('sample CSVs reconcile to the load, schedule and revenue shown on the desktop', () => {
+  const rows = name => read('assets/' + name + '.csv').trim().split('\n').slice(1).map(line => line.split(','));
+  const loads = rows('load');
+  assert.equal(loads.length, 96);
+  for (const row of loads) assert.equal(row[2] - row[3], Number(row[4]));
+  const worst = loads.sort((a,b) => Math.abs(b[4]) - Math.abs(a[4]))[0];
+  assert.deepEqual(worst, ['16:45','17:00','675','813','-138']);
+  const demand = rows('demand');
+  assert.equal(demand.length, 96);
+  assert.ok(demand.every(row => Number(row[2]) <= Number(row[3])));
+  const peak = demand.sort((a,b) => b[2] - a[2])[0];
+  assert.deepEqual(peak, ['10:15','10:30','827.1','850']);
+  assert.equal((peak[3] - peak[2]).toFixed(1), '22.9');
+  const power = rows('review');
+  assert.equal(power.length, 288);
+  assert.deepEqual([power[65][1], ...power[65].slice(2).map(Number)], ['05:30',200,200,82]);
+  assert.deepEqual(power.filter(r => r[2] !== r[3]).map(r => r[0]), ['05:30','05:35','05:40','05:45','05:50','05:55']);
+  const [income,cost,profit] = rows('profit');
+  const sum = values => values.reduce((a,b) => a+b, 0);
+  const readings = power.map(r => Number(r[3]));
+  assert.equal(sum(readings.filter(n => n > 0)) / 12, Number(cost[1]));
+  assert.equal(-sum(readings.filter(n => n < 0)) / 12, Number(income[1]));
+  for (const row of [income,cost]) assert.equal((row[1] * row[2]).toFixed(2), row[3]);
+  assert.equal((income[3] - cost[3]).toFixed(2), profit[3]);
+  assert.equal(profit[3], '717.20');
 });
 
 test('guide opens deep links, searches both platforms and reveals collapsed answers', t => {

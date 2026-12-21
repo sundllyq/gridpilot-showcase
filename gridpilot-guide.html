@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>使用说明 · GridPilot 微网储能运营 AI 助手</title>
+  <title>使用说明 · GridPilot 微网运营专家</title>
   <meta name="description" content="从安装 GridPilot、配置服务商、选择常看的微网，到核对充放电、看懂收益和需量、导出数据与排查连接问题。">
   <link rel="icon" href="assets/gridpilot.svg">
   <link rel="stylesheet" href="assets/site.css">
@@ -22,16 +22,15 @@
     <a class="brand" href="index.html" aria-label="GridPilot 首页"><img src="assets/gridpilot.svg" alt="" width="42" height="42">GridPilot</a>
     <button class="menu" hidden aria-label="导航菜单" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
     <nav id="navigation" aria-label="主导航">
-      <a href="index.html#overview">产品概览</a>
-      <a href="index.html#demo">场景演示</a>
-      <a href="gridpilot-guide.html" aria-current="page">使用说明</a>
+      <a href="index.html#demo">产品界面</a>
+      <a href="index.html#scenes">运营场景</a>
     </nav>
     <a class="quick pill" href="#installation">快速上手<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
   </header>
   <main>
     <div class="banner">
-      <h1>使用说明<em class="stop">。</em></h1>
-      <p>从安装到第一次复盘。</p>
+      <h1>使用说明</h1>
+      <p>装好 GridPilot，选一座微网，开始提问。</p>
       <div class="search" role="search" hidden>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
         <input id="search" type="search" autocomplete="off" aria-label="搜索步骤或问题" aria-controls="matches" placeholder="搜索步骤或问题">
@@ -47,7 +46,7 @@
           <a href="#installation" aria-current="location">安装桌面端</a>
           <a href="#quickstart">连接模型与微网</a>
           <a href="#conversations">新建站点对话</a>
-          <a href="#visualization">读懂一次复盘</a>
+          <a href="#visualization">读懂运行数据</a>
           <a href="#use-cases">常用提问</a>
           <a href="#faq">常见问题</a>
         </nav>
@@ -94,35 +93,36 @@
           <ol class="steps">
             <li><strong>关注常用站点</strong><p>点左侧「选择常看的微网」，按站名或地区搜索，点一下就能关注。已选过站点时，点「关注的微网」旁的加号继续添加。</p></li>
             <li id="microgrid-panel"><strong>从站名开聊</strong><p>第一次直接点站名。已经聊过的站，把鼠标移到站名上，点铅笔图标。看到输入框上方的「当前微网」后，核对站名再发送。</p></li>
-            <li><strong>发出第一问</strong><p>试试“昨天按计划充电了吗？请按时段对比计划和实际。”发出后，对话会归到左侧对应站点，右侧面板可以核对站点信息。</p></li>
+            <li><strong>发出第一问</strong><p>试试“昨天园区的实际负荷和预测差了多少？哪个时段偏差最大？”发出后，对话会归到左侧对应站点，点右上角的面板按钮可以核对站点信息。</p></li>
             <li><strong>继续或换站</strong><p>在历史记录里按关键词搜索，打开旧对话就能接着问。要换站，可以从另一个站新建对话。在原对话里明确写出其他站名，对话会随之重新分组。</p></li>
           </ol>
-          <a class="text-link" href="#use-cases">选一句问题复制到桌面端<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="text-link" href="index.html#station">查看选站后的界面<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="text-link" href="#use-cases">复制常用提问<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </section>
 
         <section id="visualization">
-          <h2>读懂一次复盘</h2>
-          <p>排程是储能设备计划在什么时候充电、放电或待机。复盘时，先看实际执行情况，再看偏差的依据。</p>
+          <h2>读懂运行数据</h2>
+          <p>用云岭科技园的示例数据，先看园区用电高峰出现在什么时候，再看储能有没有按计划充放电。</p>
           <ol class="steps">
             <li><strong>看取数步骤</strong><p>展开回答中的步骤，核对日期、排程版本和运行数据。历史复盘一般对照当日最终版。想知道改计划之前的情况，可以直接指定版本时刻。</p></li>
-            <li id="diagnosis-patterns"><strong>点开偏差时段</strong><p>看结论卡片的「计划与实际逐段对比」。点「需关注」的时段，追问提前停止或晚启动的原因。若提示数据不全，先核实缺失时间。按时结束但电量没到上限，也可能是正常执行。</p></li>
+            <li id="compare-load"><strong>对照负荷曲线</strong><p>负荷就是园区用电的功率。绿色实线表示实际负荷，橙色虚线表示预测负荷。示例里，16:45 到 17:00 的实际负荷是 675 kW，比预测的 813 kW 低了 138 kW。<a href="index.html#load">查看负荷对比图</a></p></li>
+            <li id="diagnosis-patterns"><strong>点开偏差时段</strong><p>排程规定了储能什么时候充电、放电或待机。在「计划与实际逐段对比」色带上，点橙色的「需关注」时段，追问提前停止或晚启动的原因。若提示数据不全，先核实缺失时间。<a href="index.html#review">查看排程复盘图</a></p></li>
             <li id="concepts"><strong>读懂图表</strong><p>储能功率为正表示充电，为负表示放电，单位是 kW。电量用 kWh 表示，1 kWh 就是 1 度电。SOC 表示电池的剩余电量比例。看电价色带，能判断充放电落在哪个电价时段。</p></li>
-            <li><strong>核对净收益</strong><p>按每个时段的实际电量和电价，算出放电收入，再扣除充电成本。回测给出的是假设某种策略运行时的结果，比较时请单独看。</p></li>
-            <li><strong>带走结果</strong><p>在图表中查看明细，导出 CSV 继续分析。需要原始工具结果可导出 JSON。桌面端还能将回答导出为长图。打开右侧「成果」页，可以查看会话附件和工作文件。</p></li>
+            <li id="revenue"><strong>核对净收益</strong><p>按每个时段的实际电量和电价，算出放电收入，再扣除充电成本。示例里，1,069.20 元减去 352 元，净收益是 717.20 元。回测是按假设策略算出的结果，比较时请单独看。<a href="index.html#profit">查看收益明细图</a></p></li>
+            <li id="export"><strong>导出分析结果</strong><p>在图表中查看明细，导出 CSV 继续分析。需要原始工具结果可导出 JSON。桌面端还能将回答导出为长图。打开右侧「成果」页，可以查看会话附件和工作文件。</p></li>
           </ol>
-          <a class="text-link" href="index.html#demo">动手试一次模拟复盘<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </section>
 
         <section id="use-cases">
           <h2>常用提问</h2>
           <p>先选好站点，把问题复制到 GridPilot。查指定日期时，把“昨天”换成实际日期。</p>
           <ul class="prompts">
+            <li id="load-question"><strong>负荷</strong><p>昨天园区的实际负荷和预测差了多少？哪个时段偏差最大？</p></li>
             <li><strong>排程</strong><p>今天有哪些充放电时段？请标出每段的计划功率和对应电价。</p></li>
             <li><strong>复盘</strong><p>昨天按计划充电了吗？请按时段对比计划和实际。</p></li>
             <li><strong>诊断</strong><p>昨天第一段充电为什么提前结束？请核对停止时的电量、功率和负荷。</p></li>
             <li><strong>收益</strong><p>昨天的实际收益和前天相比怎样？分别列出充电成本、放电收入和净收益。</p></li>
             <li><strong>需量</strong><p>昨天需量超了吗？最接近需量线的时段，储能在充电还是放电？</p></li>
-            <li><strong>负荷</strong><p>昨天的真实负荷和预测负荷差得最多的是哪个时段？当时储能在做什么？</p></li>
             <li><strong>回测</strong><p>昨天的回测收益与实际收益差了多少？请分开说明这两个数的来源。</p></li>
           </ul>
           <p class="copy-status" role="status"></p>
@@ -148,7 +148,7 @@
           </details>
           <details id="demand">
             <summary>功率曲线越过需量线，就算超了吗？</summary>
-            <p>需量控制站要比较 15 分钟平均下网功率和需量线。单个 5 分钟点偏高，不能直接判定超限。按容量控制的站看防超容上限。数据缺失时暂时无法确认，电费结算以电表需量为准。</p>
+            <p>需量控制站要比较 15 分钟平均下网功率和需量线。单个 5 分钟点偏高，不能直接判定超限。按容量控制的站看防超容上限。数据缺失时暂时无法确认，电费结算以电表需量为准。<a href="index.html#demand">查看需量分析图</a></p>
           </details>
           <details id="scheduling">
             <summary>可以批量判断哪些站适合开启智慧排程吗？</summary>
@@ -164,7 +164,7 @@
   </main>
   <footer class="site-footer">
     <a class="brand" href="index.html"><img src="assets/gridpilot.svg" alt="" width="32" height="32">GridPilot</a>
-    <a href="index.html#demo">场景演示</a>
+    <a href="index.html#demo">产品界面</a>
     <a href="#overview">回到顶部<svg class="icon" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a>
   </footer>
 </body>
