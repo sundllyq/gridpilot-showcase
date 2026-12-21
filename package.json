@@ -1,0 +1,14 @@
+{
+  "name": "gridpilot-showcase",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "lint": "eslint assets tests"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "jsdom": "^29.1.1"
+  }
+}
