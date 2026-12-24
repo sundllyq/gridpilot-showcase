@@ -57,7 +57,7 @@ test('static pages and their local links, anchors, assets and icons resolve offl
 });
 
 test('desktop gallery has a single selected screenshot and supports direct guide links', t => {
-  for (const [hash, id] of [['#demo','load'], ['#station','station'], ['#demand','demand'], ['#review','review'], ['#profit','profit']]) {
+  for (const [hash, id] of [['#demo','load'], ['#station','station'], ['#demand','load'], ['#review','review'], ['#profit','profit']]) {
     const {get, window} = page(t, 'index.html', hash);
     assert.equal(get('h1').textContent, '你的微网运营专家');
     assert.equal(window.document.querySelectorAll('figure:not([hidden])').length, 1);
@@ -78,9 +78,11 @@ test('previous, next, keys and a horizontal swipe switch only the selected slide
   get('.next').click();
   get('.next').click();
   assert.equal(active(), 'load');
-  const choice = get('[aria-controls=demand]');
+  get('[aria-controls=profit]').click();
+  assert.equal(active(), 'profit');
+  const choice = get('[aria-controls=load]');
   choice.click();
-  assert.equal(active(), 'demand');
+  assert.equal(active(), 'load');
   choice.dispatchEvent(new window.KeyboardEvent('keydown', {key:'ArrowRight',bubbles:true}));
   assert.equal(active(), 'review');
   assert.equal(window.document.activeElement, get('[aria-controls=review]'));
@@ -119,12 +121,6 @@ test('sample CSVs reconcile to the load, schedule and revenue shown on the deskt
   for (const row of loads) assert.equal(row[2] - row[3], Number(row[4]));
   const worst = loads.sort((a,b) => Math.abs(b[4]) - Math.abs(a[4]))[0];
   assert.deepEqual(worst, ['16:45','17:00','675','813','-138']);
-  const demand = rows('demand');
-  assert.equal(demand.length, 96);
-  assert.ok(demand.every(row => Number(row[2]) <= Number(row[3])));
-  const peak = demand.sort((a,b) => b[2] - a[2])[0];
-  assert.deepEqual(peak, ['10:15','10:30','827.1','850']);
-  assert.equal((peak[3] - peak[2]).toFixed(1), '22.9');
   const power = rows('review');
   assert.equal(power.length, 288);
   assert.deepEqual([power[65][1], ...power[65].slice(2).map(Number)], ['05:30',200,200,82]);
@@ -148,9 +144,9 @@ test('guide opens deep links, searches both platforms and reveals collapsed answ
   get('#matches a').click();
   assert.equal(get('#mac').hidden, true);
   assert.equal(get('#windows').hidden, false);
-  type('#search', '5 分钟点');
+  type('#search', '机器人');
   get('#search').dispatchEvent(new window.KeyboardEvent('keydown', {key:'Enter',bubbles:true}));
-  assert.equal(get('#demand').open, true);
+  assert.equal(get('#feishu').open, true);
   assert.equal(get('#matches').hidden, true);
   type('#search', '<not-a-result>');
   assert.match(get('#matches').textContent, /没有找到/);

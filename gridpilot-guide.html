@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>使用说明 · GridPilot 微网运营专家</title>
-  <meta name="description" content="从安装 GridPilot、配置服务商、选择常看的微网，到核对充放电、看懂收益和需量、导出数据与排查连接问题。">
+  <meta name="description" content="从安装 GridPilot、配置服务商、选择常看的微网，到核对充放电、看懂收益、导出数据与排查连接问题。">
   <link rel="icon" href="assets/gridpilot.svg">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/guide.css">
@@ -122,7 +122,7 @@
             <li><strong>复盘</strong><p>昨天按计划充电了吗？请按时段对比计划和实际。</p></li>
             <li><strong>诊断</strong><p>昨天第一段充电为什么提前结束？请核对停止时的电量、功率和负荷。</p></li>
             <li><strong>收益</strong><p>昨天的实际收益和前天相比怎样？分别列出充电成本、放电收入和净收益。</p></li>
-            <li><strong>需量</strong><p>昨天需量超了吗？最接近需量线的时段，储能在充电还是放电？</p></li>
+            <li><strong>需量</strong><p>昨天下网功率最高的是哪个时段？和需量参考线相比怎么样？</p></li>
             <li><strong>回测</strong><p>昨天的回测收益与实际收益差了多少？请分开说明这两个数的来源。</p></li>
           </ul>
           <p class="copy-status" role="status"></p>
@@ -146,13 +146,13 @@
             <summary>升级后看到「需要确认」，要怎么处理？</summary>
             <p>从旧版升级时，在「设置 → 服务商」里核对地址和环境变量。在插件页检查自己添加过的 MCP 服务器。只确认认识的配置，不明服务器可移到隔离区。如果没有升级或修改却突然弹出提示，先联系研发核实。</p>
           </details>
-          <details id="demand">
-            <summary>功率曲线越过需量线，就算超了吗？</summary>
-            <p>需量控制站要比较 15 分钟平均下网功率和需量线。单个 5 分钟点偏高，不能直接判定超限。按容量控制的站看防超容上限。数据缺失时暂时无法确认，电费结算以电表需量为准。<a href="index.html#demand">查看需量分析图</a></p>
+          <details id="feishu">
+            <summary>能在飞书里提问吗？</summary>
+            <p>可以。私聊 GridPilot 机器人，或在群里 @ 它，用文字提问，回答也是文字。目前只支持查询，生成排程请回桌面端。使用前请联系团队开通。更多能力正在扩展。</p>
           </details>
           <details id="scheduling">
             <summary>可以批量判断哪些站适合开启智慧排程吗？</summary>
-            <p>可以。输入“帮我检查这些微网能否接入智慧排程”，再附上微网 ID，多个 ID 用逗号分隔。GridPilot 先核对站点配置，再检查历史负荷是否完整、是否留有安全裕度。“无法判断”通常需要补查数据，不能直接当成“未通过”。</p>
+            <p>可以。输入“帮我检查这些微网能否接入智慧排程”，再附上微网 ID，多个 ID 用逗号分隔。GridPilot 先核对站点配置，再看截至昨天的 90 天里有多少天有效负荷数据，以及最大负荷是否留有安全裕度。有效数据不足 30 天不通过，30～89 天可以接入但不建议，满 90 天通过这一项。“无法判断”通常需要补查数据，不能直接当成“未通过”。</p>
           </details>
           <details id="attachments">
             <summary>能把表格或截图放进对话吗？</summary>

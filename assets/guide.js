@@ -78,7 +78,7 @@
     if (!query) return;
     if (matches.length === 0) {
       const empty = document.createElement('p');
-      empty.textContent = '没有找到相关内容。试试“需量”“密钥”或“微网”。';
+      empty.textContent = '没有找到相关内容。试试“收益”“密钥”或“飞书”。';
       results.append(empty);
     }
     for (const entry of matches) {
