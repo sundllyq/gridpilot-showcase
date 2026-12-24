@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>GridPilot · 你的微网运营专家</title>
-  <meta name="description" content="和 GridPilot 聊聊你的微网。按站提问，对比用电负荷，复盘储能排程，核算收益，检查需量。查看桌面端界面和使用说明。">
+  <meta name="description" content="和 GridPilot 聊聊你的微网。按站提问，对比用电负荷，复盘储能排程，核算收益。查看桌面端界面和使用说明。">
   <link rel="icon" href="assets/gridpilot.svg">
   <link rel="preload" as="image" href="assets/campus.webp">
   <link rel="stylesheet" href="assets/site.css">
@@ -53,15 +53,6 @@
             <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/load.csv" download="云岭科技园-负荷对比示例.csv">下载示例 CSV</a></small>
           </figcaption>
         </figure>
-        <figure id="demand">
-          <a class="screen" href="assets/demand.webp" aria-label="放大查看需量分析截图">
-            <img src="assets/demand.webp" width="2560" height="2220" alt="需量分析。蓝线是每 15 分钟的平均下网功率，红线是需量线，下方列出最接近需量线的三个时段。" fetchpriority="low">
-          </a>
-          <figcaption>
-            <p>10:15 到 10:30，平均下网功率达到全天最高的 827.1 kW，仍比需量线低 22.9 kW。</p>
-            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/demand.csv" download="云岭科技园-需量分析示例.csv">下载示例 CSV</a></small>
-          </figcaption>
-        </figure>
         <figure id="review">
           <a class="screen" href="assets/review.webp" aria-label="放大查看排程复盘截图">
             <img src="assets/review.webp" width="2560" height="2220" alt="排程复盘。结论卡标出一段需要关注的充电计划，下方对照排程功率、实际功率和电池电量。" fetchpriority="low">
@@ -86,7 +77,6 @@
         <div class="choices" role="group" aria-label="切换产品界面">
           <button aria-controls="station">选站<span>提问</span></button>
           <button aria-controls="load" aria-pressed="true">负荷<span>对比</span></button>
-          <button aria-controls="demand">需量<span>分析</span></button>
           <button aria-controls="review">排程<span>复盘</span></button>
           <button aria-controls="profit">收益<span>核算</span></button>
         </div>
@@ -120,10 +110,10 @@
           <h3>核对储能排程<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
           <p>计划充到六点，为什么五点半就停了？点开标为「需关注」的时段，接着查当时的电量和功率。</p>
         </a>
-        <a href="gridpilot-guide.html#demand">
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17a9.5 9.5 0 1 1 18 0M12 14l4-5M3 20h18"/><circle cx="12" cy="14" r="1.5"/></svg>
-          <h3>检查需量是否超限<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
-          <p>对采用需量控制的站点，按 15 分钟算出平均下网功率，看看哪一段最接近需量线。</p>
+        <a href="gridpilot-guide.html#feishu">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-5 4v-4H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM8 8.8h8M8 12.4h5"/></svg>
+          <h3>在飞书里也能问<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+          <p>私聊机器人或在群里 @ 它，查排程、执行和收益，还能追问。更多能力正在扩展。</p>
         </a>
         <a href="gridpilot-guide.html#revenue">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 4 16 4 16 0V6M4 12v6c0 4 16 4 16 0v-6"/></svg>
