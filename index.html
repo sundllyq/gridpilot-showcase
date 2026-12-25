@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>GridPilot · 你的微网运营专家</title>
-  <meta name="description" content="和 GridPilot 聊聊你的微网。按站提问，对比用电负荷，复盘储能排程，核算收益。查看桌面端界面和使用说明。">
+  <meta name="description" content="和 GridPilot 聊聊你的微网。按站提问，对比用电负荷和光伏发电，复盘储能排程，核算收益。查看桌面端界面和使用说明。">
   <link rel="icon" href="assets/gridpilot.svg">
   <link rel="preload" as="image" href="assets/campus.webp">
   <link rel="stylesheet" href="assets/site.css">
@@ -53,6 +53,15 @@
             <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/load.csv" download="云岭科技园-负荷对比示例.csv">下载示例 CSV</a></small>
           </figcaption>
         </figure>
+        <figure id="pv">
+          <a class="screen" href="assets/pv.webp" aria-label="放大查看光伏对比截图">
+            <img src="assets/pv.webp" width="2560" height="2220" alt="光伏对比。实线是光伏实发，虚线是光伏预测，午后有一段实发明显低于预测。" fetchpriority="low">
+          </a>
+          <figcaption>
+            <p>13:30 到 13:45，光伏实发比预测低了 70.9 kW，全天偏差最大。</p>
+            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/pv.csv" download="云岭科技园-光伏对比示例.csv">下载示例 CSV</a></small>
+          </figcaption>
+        </figure>
         <figure id="review">
           <a class="screen" href="assets/review.webp" aria-label="放大查看排程复盘截图">
             <img src="assets/review.webp" width="2560" height="2220" alt="排程复盘。结论卡标出一段需要关注的充电计划，下方对照排程功率、实际功率和电池电量。" fetchpriority="low">
@@ -77,6 +86,7 @@
         <div class="choices" role="group" aria-label="切换产品界面">
           <button aria-controls="station">选站<span>提问</span></button>
           <button aria-controls="load" aria-pressed="true">负荷<span>对比</span></button>
+          <button aria-controls="pv">光伏<span>对比</span></button>
           <button aria-controls="review">排程<span>复盘</span></button>
           <button aria-controls="profit">收益<span>核算</span></button>
         </div>
