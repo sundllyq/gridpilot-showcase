@@ -57,7 +57,7 @@ test('static pages and their local links, anchors, assets and icons resolve offl
 });
 
 test('desktop gallery has a single selected screenshot and supports direct guide links', t => {
-  for (const [hash, id] of [['#demo','load'], ['#station','station'], ['#demand','load'], ['#review','review'], ['#profit','profit']]) {
+  for (const [hash, id] of [['#demo','load'], ['#station','station'], ['#demand','load'], ['#pv','pv'], ['#review','review'], ['#profit','profit']]) {
     const {get, window} = page(t, 'index.html', hash);
     assert.equal(get('h1').textContent, '你的微网运营专家');
     assert.equal(window.document.querySelectorAll('figure:not([hidden])').length, 1);
@@ -84,8 +84,10 @@ test('previous, next, keys and a horizontal swipe switch only the selected slide
   choice.click();
   assert.equal(active(), 'load');
   choice.dispatchEvent(new window.KeyboardEvent('keydown', {key:'ArrowRight',bubbles:true}));
+  assert.equal(active(), 'pv');
+  assert.equal(window.document.activeElement, get('[aria-controls=pv]'));
+  get('.next').click();
   assert.equal(active(), 'review');
-  assert.equal(window.document.activeElement, get('[aria-controls=review]'));
   function touch(type, x, y) {
     const event = new window.PointerEvent(type, {pointerId:1,pointerType:'touch',isPrimary:true,clientX:x,clientY:y,bubbles:true});
     get('figure:not([hidden]) img').dispatchEvent(event);
@@ -121,6 +123,14 @@ test('sample CSVs reconcile to the load, schedule and revenue shown on the deskt
   for (const row of loads) assert.equal(row[2] - row[3], Number(row[4]));
   const worst = loads.sort((a,b) => Math.abs(b[4]) - Math.abs(a[4]))[0];
   assert.deepEqual(worst, ['16:45','17:00','675','813','-138']);
+  const solar = rows('pv');
+  assert.equal(solar.length, 96);
+  for (const row of solar) assert.equal((row[2] - row[3]).toFixed(1), Number(row[4]).toFixed(1));
+  assert.deepEqual([...solar].sort((a,b) => Math.abs(b[4]) - Math.abs(a[4]))[0], ['13:30','13:45','82.7','153.6','-70.9']);
+  const energy = column => solar.reduce((total, row) => total + Number(row[column]), 0) / 4;
+  assert.equal(energy(2).toFixed(1), '1142.0');
+  assert.equal(energy(3).toFixed(1), '1222.3');
+  assert.equal((energy(3) - energy(2)).toFixed(1), '80.3');
   const power = rows('review');
   assert.equal(power.length, 288);
   assert.deepEqual([power[65][1], ...power[65].slice(2).map(Number)], ['05:30',200,200,82]);
