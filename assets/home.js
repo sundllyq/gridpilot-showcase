@@ -16,13 +16,19 @@
   }
 
   // Resolve guide links before the browser scrolls to the selected figure.
-  function followLink() {
-    const index = figures.findIndex(figure => '#' + figure.id === location.hash);
+  function followLink(hash) {
+    const index = figures.findIndex(figure => '#' + figure.id === hash);
     if (index !== -1) show(index);
   }
   show(current);
-  followLink();
-  window.addEventListener('hashchange', followLink);
+  followLink(location.hash);
+  window.addEventListener('hashchange', () => followLink(location.hash));
+  // Reveal a hidden target before native anchor scrolling, even on a repeated hash.
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link) followLink(link.hash);
+  });
   controls.hidden = false;
 
   choices.forEach((button, index) => button.addEventListener('click', () => show(index)));
@@ -73,10 +79,16 @@
     enlarged.replaceChildren(link.querySelector('img').cloneNode());
     dialog.showModal();
     enlarged.scrollTop = 0;
-    // Keep the selected station or the start of the chart in view on narrow screens.
-    const center = (enlarged.scrollWidth - enlarged.clientWidth) / 2;
-    const contentStart = enlarged.scrollWidth * .29;
-    enlarged.scrollLeft = figures[current].id === 'station' ? Math.max(0, contentStart - enlarged.clientWidth / 2) : Math.min(center, contentStart);
+    // On phones, frame the selected station, the strategy beside the open panel,
+    // or the three net amounts at the right of the revenue card.
+    const id = figures[current].id;
+    const {scrollWidth, clientWidth} = enlarged;
+    const center = (scrollWidth - clientWidth) / 2;
+    const focus = {station: .29, profit: .76}[id];
+    const start = id === 'strategy' ? .21 : .29;
+    enlarged.scrollLeft = focus
+      ? Math.max(0, Math.min(scrollWidth - clientWidth, scrollWidth * focus - clientWidth / 2))
+      : Math.min(center, scrollWidth * start);
   });
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {

@@ -38,15 +38,18 @@ figure {animation:change .32s var(--ease)}
 @keyframes change {from {opacity:.7;transform:translateY(3px)}}
 figcaption {padding:30px 0 42px;line-height:1.65;font-size:clamp(16px,1.15vw,19px);text-wrap:pretty}
 .gallery:has(.controls:not([hidden])) figcaption {padding:80px 0 0}
-figcaption small {display:block;margin-top:6px;font-size:14px;color:#707074}
-figcaption a,.zoom {margin-left:1.15em;color:#505054;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c2c2c5}
+figcaption p {max-width:41em;margin-inline:auto}
+figcaption small {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 1.15em;margin-top:8px;font-size:14px;color:#707074}
+figcaption a,.zoom {white-space:nowrap;color:#505054;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c2c2c5}
+figcaption a[href^="#"] {display:inline-flex;align-items:center;gap:.3em;color:var(--rust);font-weight:550;text-decoration:none}
+figcaption a:hover .icon {transform:translateX(3px)}
 figcaption a:hover,.zoom:hover {color:var(--ink);text-decoration-color:currentColor}
 .controls {position:absolute;inset:var(--height) 0 auto}
-.choices {display:flex;justify-content:center;align-items:center;gap:6px;padding-top:23px}
-.choices button {color:var(--muted);font-size:clamp(15px,1.05vw,17px);line-height:1.5;white-space:nowrap;padding:10px 1.25em;border-radius:99px;font-weight:500;transition:color .22s,background .22s}
+.choices {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:880px;margin:auto;gap:4px;padding-top:23px}
+.choices button {color:var(--muted);font-size:clamp(15px,1.05vw,17px);line-height:1.5;white-space:nowrap;padding:10px 0;border-radius:99px;font-weight:500;transition:color .22s,background .22s}
 .choices button:hover {background:#f6f6f6}
 .choices button[aria-pressed="true"] {background:#efefef;color:var(--ink);font-weight:600}
-.controls>button {position:absolute;bottom:calc(var(--height) / 2 - 23px);background:#ffffffed;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #0001;box-shadow:0 2px 7px #0000000b;transition:background .2s}
+.controls>button {position:absolute;top:calc(var(--height) / -2 - 23px);background:#ffffffed;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #0001;box-shadow:0 2px 7px #0000000b;transition:background .2s}
 .controls>button:hover {background:#f2f2f2}
 .previous {right:calc(100% + 2.6vw)}
 .previous .icon {transform:rotate(180deg)}
@@ -105,14 +108,13 @@ h2 span {color:#86868b}
   .intro p {font-size:16px;text-wrap:balance;line-height:1.6;max-width:16em;margin:.8em auto 1.18em}
   .intro a {font-size:15px}
   .gallery {--width:92vw}
-  .choices {gap:0;justify-content:space-evenly;padding-top:20px}
-  .choices button {font-size:clamp(14px,3.8vw,16px);padding:.7em 1.08em}
-  .choices button span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  .gallery:has(.controls:not([hidden])) figcaption {padding:78px 3vw 0}
+  .choices {grid-template-columns:repeat(4,minmax(0,1fr));max-width:430px;padding-top:18px}
+  .choices button {font-size:clamp(14px,3.8vw,16px);padding:10px 0}
+  .gallery:has(.controls:not([hidden])) figcaption {padding:126px 3vw 0}
   figcaption {font-size:15px;text-wrap:balance}
-  figcaption small {font-size:13px;margin:10px -2.4vw 0}
-  figcaption small span {display:block;margin-bottom:4px}
-  figcaption a,.zoom {margin:0 .6em;padding:4px 0}
+  figcaption small {font-size:13px;margin:10px -2.4vw 0;column-gap:1em}
+  figcaption small span {flex-basis:100%}
+  figcaption a,.zoom {padding:4px 0}
   #scenes {margin:76px auto 86px;scroll-margin-top:40px}
   h2 {font-size:clamp(26px,7.35vw,34px);text-wrap:balance}
   #scene-heading span {display:block}
@@ -125,6 +127,5 @@ h2 span {color:#86868b}
 }
 @media(max-width:365px) {
   .intro {padding-top:98px}
-  .choices button {padding-inline:.86em}
   figcaption small {font-size:12px}
 }

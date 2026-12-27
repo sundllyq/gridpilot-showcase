@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>GridPilot · 你的微网运营专家</title>
-  <meta name="description" content="和 GridPilot 聊聊你的微网。按站提问，对比用电负荷和光伏发电，复盘储能排程，核算收益。查看桌面端界面和使用说明。">
+  <meta name="description" content="和 GridPilot 聊聊你的微网。按站查询历史策略，核对排程与实际充放电，对比分时和现货收益。查看桌面端界面和使用说明。">
   <link rel="icon" href="assets/gridpilot.svg">
   <link rel="preload" as="image" href="assets/campus.webp">
   <link rel="stylesheet" href="assets/site.css">
@@ -29,66 +29,96 @@
   <main>
     <section class="intro" aria-labelledby="headline">
       <h1 id="headline">你的微网运营专家</h1>
-      <p>查负荷、核对排程、算清收益。<wbr>和 GridPilot 聊聊你的微网。</p>
+      <p>查策略、核对排程、算清收益。<wbr>和 GridPilot 聊聊你的微网。</p>
       <a class="pill" href="#demo">看看怎么用<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
 
     <section class="gallery" id="demo" aria-label="GridPilot 桌面端产品界面">
       <div class="screens" aria-live="polite">
         <figure id="station">
-          <a class="screen" href="assets/station.webp" aria-label="放大查看按站提问截图">
-            <img src="assets/station.webp" width="2560" height="2220" alt="按站提问。左侧是关注的微网和历史对话，输入框上方显示当前微网为云岭科技园。" fetchpriority="low">
+          <a class="screen" href="assets/station.webp" aria-label="放大查看选站提问截图">
+            <img src="assets/station.webp" width="2560" height="2220" alt="输入框上方显示当前微网为云岭科技园，左侧按微网收纳历史对话。" fetchpriority="low">
           </a>
           <figcaption>
             <p>从左侧选好微网，核对输入框上方的站名，就可以直接问“昨天用电怎么样？”</p>
-            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="gridpilot-guide.html#conversations">如何选择微网</a></small>
+            <small><span>桌面端截图 · 虚构站点与模拟数据</span><button class="zoom" hidden>查看大图</button><a href="gridpilot-guide.html#conversations">如何选择微网</a></small>
           </figcaption>
         </figure>
         <figure id="load">
           <a class="screen" href="assets/load.webp" aria-label="放大查看负荷对比截图">
-            <img src="assets/load.webp" width="2560" height="2220" alt="负荷对比。园区实际负荷与预测负荷曲线，上方是分时电价色带。" fetchpriority="high">
+            <img src="assets/load.webp" width="2560" height="2220" alt="负荷预测卡片和用电曲线。每 15 分钟平均相差 32.3 kW，16:45 到 17:00 偏差最大。" fetchpriority="high">
           </a>
           <figcaption>
             <p>16:45 到 17:00，园区实际负荷比预测低了 138 kW，全天偏差最大。</p>
-            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/load.csv" download="云岭科技园-负荷对比示例.csv">下载示例 CSV</a></small>
+            <small><span>桌面端截图 · 虚构站点与模拟数据</span><button class="zoom" hidden>查看大图</button><a href="#strategy">看一次完整复盘<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="assets/load.csv" download="云岭科技园-负荷对比示例.csv">下载示例 CSV</a></small>
           </figcaption>
         </figure>
         <figure id="pv">
           <a class="screen" href="assets/pv.webp" aria-label="放大查看光伏对比截图">
-            <img src="assets/pv.webp" width="2560" height="2220" alt="光伏对比。实线是光伏实发，虚线是光伏预测，午后有一段实发明显低于预测。" fetchpriority="low">
+            <img src="assets/pv.webp" width="2560" height="2220" alt="光伏预测卡片列出发电量和发电时段。深色实线代表实发，浅色虚线代表预测。" fetchpriority="low">
           </a>
           <figcaption>
-            <p>13:30 到 13:45，光伏实发比预测低了 70.9 kW，全天偏差最大。</p>
-            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/pv.csv" download="云岭科技园-光伏对比示例.csv">下载示例 CSV</a></small>
+            <p>13:30 到 13:45，光伏实发功率比预测低了 70.9 kW。全天发电量比预测少了 80.3 kWh。</p>
+            <small><span>桌面端截图 · 虚构站点与模拟数据</span><button class="zoom" hidden>查看大图</button><a href="assets/pv.csv" download="云岭科技园-光伏对比示例.csv">下载示例 CSV</a></small>
+          </figcaption>
+        </figure>
+        <figure id="access">
+          <a class="screen" href="assets/access.webp" aria-label="放大查看接入检查截图">
+            <img src="assets/access.webp" width="2560" height="2220" alt="智慧排程接入检查卡片。云岭科技园通过，松溪物流园未通过，湖畔充电站数据不全。" fetchpriority="low">
+          </a>
+          <figcaption>
+            <p>哪些站能接入智慧排程？松溪物流园只有 22 天有效负荷数据，湖畔充电站还需补查。</p>
+            <small><span>桌面端截图 · 虚构站点与模拟数据</span><button class="zoom" hidden>查看大图</button><a href="gridpilot-guide.html#scheduling">查看接入条件</a></small>
+          </figcaption>
+        </figure>
+        <figure id="strategy">
+          <a class="screen" href="assets/strategy.webp" aria-label="放大查看当日策略截图">
+            <img src="assets/strategy.webp" width="2560" height="2220" alt="云岭科技园 12 月 20 日采用峰谷套利，已开启光伏利用。右侧面板展示模拟站点的设备规格和限值。" fetchpriority="low">
+          </a>
+          <figcaption>
+            <p><strong>昨天用的什么策略？</strong> 云岭科技园采用峰谷套利，目标峰段为 16:00 至 21:00。</p>
+            <small><span>桌面端截图 · 虚构站点与模拟数据</span><button class="zoom" hidden>查看大图</button><a href="#schedule">看当天排程<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="gridpilot-guide.html#strategy">如何查历史策略</a></small>
+          </figcaption>
+        </figure>
+        <figure id="schedule">
+          <a class="screen" href="assets/schedule.webp" aria-label="放大查看排程计划截图">
+            <img src="assets/schedule.webp" width="2560" height="2220" alt="当日最终版排程的全天色带、计划功率和光伏曲线。凌晨充电，傍晚放电，其余时段待机。" fetchpriority="low">
+          </a>
+          <figcaption>
+            <p><strong>当天怎么排的？</strong> 计划从零点以 200 kW 充到 06:00，再从 16:00 以 198 kW 放到 21:00。</p>
+            <small><span>桌面端截图 · 虚构站点与模拟数据</span><button class="zoom" hidden>查看大图</button><a href="#review">核对实际执行<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="assets/review.csv" download="云岭科技园-排程复盘示例.csv">下载示例 CSV</a></small>
           </figcaption>
         </figure>
         <figure id="review">
-          <a class="screen" href="assets/review.webp" aria-label="放大查看排程复盘截图">
-            <img src="assets/review.webp" width="2560" height="2220" alt="排程复盘。结论卡标出一段需要关注的充电计划，下方对照排程功率、实际功率和电池电量。" fetchpriority="low">
+          <a class="screen" href="assets/review.webp" aria-label="放大查看执行复盘截图">
+            <img src="assets/review.webp" width="2560" height="2220" alt="排程、储能实际功率、剩余电量和光伏实发同图对照。橙色标出提前停充的时段，下方可追问偏差原因。" fetchpriority="low">
           </a>
           <figcaption>
-            <p>计划充到 06:00，实际在 05:30 停下。在桌面端点开橙色时段，就能追问原因。</p>
-            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/review.csv" download="云岭科技园-排程复盘示例.csv">下载示例 CSV</a></small>
+            <p><strong>实际按计划充了吗？</strong> 05:30 就停了，比计划早半小时。中午 11:00 至 14:00 光伏发了 414.65 kWh，储能一直待机。</p>
+            <small><span>桌面端截图 · 虚构站点与模拟数据</span><button class="zoom" hidden>查看大图</button><a href="#profit">看当天收益<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="assets/review.csv" download="云岭科技园-排程复盘示例.csv">下载示例 CSV</a></small>
           </figcaption>
         </figure>
         <figure id="profit">
           <a class="screen" href="assets/profit.webp" aria-label="放大查看收益核算截图">
-            <img src="assets/profit.webp" width="2560" height="2220" alt="收益核算。上方列出电量、充电成本、放电收入和净收益，下方是运行曲线。" fetchpriority="low">
+            <img src="assets/profit.webp" width="2560" height="2220" alt="同一份实际充放电量按三种电价核算，收益卡片下方对照运行功率、现货结算价与预测价。" fetchpriority="low">
           </a>
           <figcaption>
-            <p>放电收入 1,069.20 元，扣除 352 元的充电成本，当天净收益为 717.20 元。</p>
-            <small><span>桌面端截图 · 示例问答与数据</span><button class="zoom" hidden>查看大图</button><a href="assets/profit.csv" download="云岭科技园-收益核算示例.csv">下载示例 CSV</a></small>
+            <p><strong>换一种电价，收益差多少？</strong> 分时净收益 717.20 元，现货实际 279.47 元，现货预期 282.96 元。<br>现货测算不含附加费，结算以账单为准。</p>
+            <small><span>桌面端截图 · 虚构站点与模拟数据</span><button class="zoom" hidden>查看大图</button><a href="assets/profit.csv" download="云岭科技园-收益核算示例.csv">收益汇总 CSV</a><a href="assets/prices.csv" download="云岭科技园-逐时段电价与电量示例.csv">分时明细 CSV</a></small>
           </figcaption>
         </figure>
       </div>
       <div class="controls" hidden>
         <button class="previous" aria-label="上一张截图"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         <div class="choices" role="group" aria-label="切换产品界面">
-          <button aria-controls="station">选站<span>提问</span></button>
-          <button aria-controls="load" aria-pressed="true">负荷<span>对比</span></button>
-          <button aria-controls="pv">光伏<span>对比</span></button>
-          <button aria-controls="review">排程<span>复盘</span></button>
-          <button aria-controls="profit">收益<span>核算</span></button>
+          <button aria-controls="station">选站提问</button>
+          <button aria-controls="load" aria-pressed="true">负荷对比</button>
+          <button aria-controls="pv">光伏对比</button>
+          <button aria-controls="access">接入检查</button>
+          <button aria-controls="strategy">当日策略</button>
+          <button aria-controls="schedule">排程计划</button>
+          <button aria-controls="review">执行复盘</button>
+          <button aria-controls="profit">收益核算</button>
         </div>
         <button class="next" aria-label="下一张截图"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
@@ -112,13 +142,13 @@
         </a>
         <a href="gridpilot-guide.html#compare-load">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17 8 7l6 7 8-11"/><path stroke-dasharray="2.3 3.3" d="m2 21 7-7 5 4 8-8"/></svg>
-          <h3>对比预测和实际用电<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
-          <p>把两条负荷曲线放在一起，找出差距最大的时段，再对照当时的电价和储能动作。</p>
+          <h3>找到预测偏差最大的时段<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+          <p>全天用电量相近，午后负荷却可能差很多。先看每个时段平均差多少，再对照偏差最大的那段曲线。</p>
         </a>
-        <a href="gridpilot-guide.html#diagnosis-patterns">
+        <a href="#strategy">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="6" width="16.5" height="12" rx="2.5"/><path d="M22 11v2M12 9l-3 3h3l-3 3"/></svg>
-          <h3>核对储能排程<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
-          <p>计划充到六点，为什么五点半就停了？点开标为「需关注」的时段，接着查当时的电量和功率。</p>
+          <h3>跟着一座站做复盘<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+          <p>从昨天的策略问起，核对最终排程和实际充放电。发现提前停充，在桌面端点一下橙色时段就能追问原因。</p>
         </a>
         <a href="gridpilot-guide.html#feishu">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-5 4v-4H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM8 8.8h8M8 12.4h5"/></svg>
@@ -127,8 +157,8 @@
         </a>
         <a href="gridpilot-guide.html#revenue">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 4 16 4 16 0V6M4 12v6c0 4 16 4 16 0v-6"/></svg>
-          <h3>拆开看每笔收益<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
-          <p>按分时电价核算充电成本和放电收入。想知道换个策略会怎样，可以对比回测收益和实际收益。</p>
+          <h3>同一份电量，三种收益<svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+          <p>用同一份实际充放电量，分别按分时电价、现货结算价和预测价核算，看看电价变化对收益的影响。</p>
         </a>
         <a href="gridpilot-guide.html#export">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
